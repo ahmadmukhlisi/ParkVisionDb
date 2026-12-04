@@ -1,0 +1,2 @@
+# Seed data, loaded after the schema. Same rules as deploy_order.txt.
+Organization/Council/data/seed.sql

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parkvision.sena/master/Device/Camera/schema.json",
+  "title": "ParkVision - Camera",
+  "description": "Camera details of a Device of kind CAMERA (subtype, one-to-one). Name, location and links live on the Device. Based on SDM Camera (dataModel.Device); field names from FIWARE Smart Data Models (CC BY 4.0). Describes the NGSI-LD keyValues form.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "refDevice",
+    "cameraUsage",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:Camera:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "urn:ngsi-ld:Camera:<pvDeviceId>"
+    },
+    "type": {
+      "const": "Camera",
+      "description": "export only"
+    },
+    "refDevice": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:Device:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "Relationship to Device"
+    },
+    "cameraUsage": {
+      "enum": [
+        "ANPR/LPR",
+        "BAY_OCCUPANCY",
+        "MOBILE_LPR",
+        "SURVEILLANCE",
+        "RLVD",
+        "TRAFFIC"
+      ]
+    },
+    "cameraType": {
+      "enum": [
+        "FIXED",
+        "PTZ",
+        "DOME",
+        "DAY/NIGHT",
+        "C-MOUNT",
+        "BULLET"
+      ]
+    },
+    "cameraOrientation": {
+      "type": "object",
+      "description": "comments, annotatedMap"
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string"
+    },
+    "dataProvider": {
+      "type": "string",
+      "description": "constant 'SENA ParkVision', export only"
+    },
+    "dateCreated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dateModified": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

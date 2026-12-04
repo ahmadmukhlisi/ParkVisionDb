@@ -1,0 +1,22 @@
+{
+  "id": "urn:ngsi-ld:ParkingGroup:MBSJ-BPP-JLN-PUTERI-5-3-2JAM",
+  "type": "ParkingGroup",
+  "name": "2 Jam",
+  "pvGroupId": "MBSJ-BPP-JLN-PUTERI-5-3-2JAM",
+  "refParkingSite": "urn:ngsi-ld:OnStreetParking:MBSJ-BPP-JLN-PUTERI-5-3",
+  "allowedVehicleType": "car",
+  "totalSpotNumber": 10,
+  "category": [
+    "onStreet",
+    "feeCharged",
+    "shortTermMediumTermLongTerm"
+  ],
+  "maximumParkingDuration": "PT2H",
+  "chargeType": [
+    "temporaryFee"
+  ],
+  "source": "LiTS",
+  "dateCreated": "2026-11-27T08:00:00Z",
+  "dateModified": "2026-11-27T08:00:00Z",
+  "dataProvider": "SENA ParkVision"
+}

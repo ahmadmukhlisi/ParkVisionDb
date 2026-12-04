@@ -1,0 +1,53 @@
+{
+  "id": "urn:ngsi-ld:ParkingZone:MBSJ-BPP-JLN-PUTERI-5",
+  "type": "ParkingZone",
+  "name": "BPP JALAN PUTERI 5",
+  "pvZoneId": "MBSJ-BPP-JLN-PUTERI-5",
+  "refCouncil": "urn:ngsi-ld:Council:MBSJ",
+  "address": {
+    "addressLocality": "Puchong",
+    "addressRegion": "Selangor",
+    "addressCountry": "Malaysia"
+  },
+  "location": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          101.6,
+          3.02
+        ],
+        [
+          101.61,
+          3.02
+        ],
+        [
+          101.61,
+          3.03
+        ],
+        [
+          101.6,
+          3.03
+        ],
+        [
+          101.6,
+          3.02
+        ]
+      ]
+    ]
+  },
+  "totalSpotNumber": 40,
+  "occupancyDetectionType": [
+    "modelBased"
+  ],
+  "chargeType": [
+    "temporaryFee"
+  ],
+  "category": [
+    "feeCharged"
+  ],
+  "source": "zone master file",
+  "dateCreated": "2026-11-27T08:00:00Z",
+  "dateModified": "2026-11-27T08:00:00Z",
+  "dataProvider": "SENA ParkVision"
+}

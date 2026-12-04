@@ -1,0 +1,354 @@
+[
+    {
+        "camera_id": 1,
+        "camera_name": "C002F JLN SETIA TROPIKA",
+        "latitude": 1.542039,
+        "longitude": 103.710828,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 2,
+        "camera_name": "C003F JLN SETIA TROPIKA",
+        "latitude": 1.542131,
+        "longitude": 103.710953,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 3,
+        "camera_name": "C004F JLN SETIA TROPIKA",
+        "latitude": 1.542422,
+        "longitude": 103.711697,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 4,
+        "camera_name": "C007F JALAN SETIA TROPIKA",
+        "latitude": 1.545189,
+        "longitude": 103.714117,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 5,
+        "camera_name": "C010F JALAN SETIA TROPIKA",
+        "latitude": 1.546797,
+        "longitude": 103.713039,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 6,
+        "camera_name": "C014F JALAN SETIA TROPIKA",
+        "latitude": 1.545892,
+        "longitude": 103.710533,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 7,
+        "camera_name": "C015F JALAN SETIA TROPIKA",
+        "latitude": 1.547578,
+        "longitude": 103.712933,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 8,
+        "camera_name": "C016F JALAN SETIA TROPIKA",
+        "latitude": 1.547586,
+        "longitude": 103.711839,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 9,
+        "camera_name": "C017F JALAN SETIA TROPIKA",
+        "latitude": 1.547878,
+        "longitude": 103.713656,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 11,
+        "camera_name": "C018F JALAN SETIA TROPIKA",
+        "latitude": 1.547139,
+        "longitude": 103.714714,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 12,
+        "camera_name": "C019F JALAN SETIA TROPIKA",
+        "latitude": 1.547356,
+        "longitude": 103.716642,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 13,
+        "camera_name": "C020F JALAN SETIA TROPIKA",
+        "latitude": 1.546244,
+        "longitude": 103.716525,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 14,
+        "camera_name": "C021F JALAN SETIA TROPIKA",
+        "latitude": 1.546244,
+        "longitude": 103.71655,
+        "rtsp_url": "",
+        "zone_id": 1
+    },
+    {
+        "camera_id": 15,
+        "camera_name": "CP023F_TAMAN MOLEK_G01 IN/OUT",
+        "latitude": 1.518169,
+        "longitude": 103.784442,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 16,
+        "camera_name": "CP024F_TAMAN MOLEK_G02 OUT",
+        "latitude": 1.520586,
+        "longitude": 103.783975,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 17,
+        "camera_name": "CP025F_TAMAN MOLEK_G03 IN",
+        "latitude": 1.520903,
+        "longitude": 103.784147,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 18,
+        "camera_name": "CP026F_TAMAN MOLEK_G04 OUT",
+        "latitude": 1.520381,
+        "longitude": 103.784567,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 19,
+        "camera_name": "CP027F_TAMAN MOLEK_G05",
+        "latitude": 1.522033,
+        "longitude": 103.786867,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 20,
+        "camera_name": "CP028F_TAMAN MOLEK_G05",
+        "latitude": 1.522031,
+        "longitude": 103.786864,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 21,
+        "camera_name": "CP029F_TAMAN MOLEK_G06 OUT",
+        "latitude": 1.521822,
+        "longitude": 103.786522,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 22,
+        "camera_name": "CP030F_TAMAN MOLEK_G07 IN-OUT",
+        "latitude": 1.522894,
+        "longitude": 103.786008,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 23,
+        "camera_name": "CP031F_TAMAN MOLEK_G08 OUT",
+        "latitude": 1.524781,
+        "longitude": 103.787122,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 24,
+        "camera_name": "CP032F_TAMAN MOLEK_G09 IN",
+        "latitude": 1.524772,
+        "longitude": 103.787117,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 25,
+        "camera_name": "CP034F_TAMAN MOLEK_G10",
+        "latitude": 1.522806,
+        "longitude": 103.784178,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 26,
+        "camera_name": "CP035F_TAMAN MOLEK_G11",
+        "latitude": 1.523967,
+        "longitude": 103.785031,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 27,
+        "camera_name": "CP036F_TAMAN MOLEK_G9 OUT",
+        "latitude": 1.524528,
+        "longitude": 103.786914,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 28,
+        "camera_name": "CP037F_TAMAN MOLEK_G8 IN",
+        "latitude": 1.524522,
+        "longitude": 103.786903,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 29,
+        "camera_name": "CP038F_TAMAN MOLEK_G12 IN-OUT",
+        "latitude": 1.526847,
+        "longitude": 103.787847,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 30,
+        "camera_name": "CP039F_TAMAN MOLEK_G13 IN-OUT",
+        "latitude": 1.523889,
+        "longitude": 103.784939,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 31,
+        "camera_name": "CP040F TAMAN MOLEK",
+        "latitude": 1.527264,
+        "longitude": 103.792206,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 32,
+        "camera_name": "CP041F TAMAN MOLEK",
+        "latitude": 1.527261,
+        "longitude": 103.792197,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 31,
+        "camera_name": "CP042F TAMAN MOLEK",
+        "latitude": 1.529997,
+        "longitude": 103.792228,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 32,
+        "camera_name": "CP043F TAMAN MOLEK",
+        "latitude": 1.529992,
+        "longitude": 103.792219,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 33,
+        "camera_name": "CP044F TAMAN MOLEK",
+        "latitude": 1.529556,
+        "longitude": 103.794456,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 34,
+        "camera_name": "CP045F TAMAN MOLEK",
+        "latitude": 1.529758,
+        "longitude": 103.794272,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 35,
+        "camera_name": "CP046F TAMAN MOLEK",
+        "latitude": 1.52705,
+        "longitude": 103.789231,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 36,
+        "camera_name": "CP047F TAMAN MOLEK",
+        "latitude": 1.529339,
+        "longitude": 103.790228,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 37,
+        "camera_name": "CP048F TAMAN MOLEK",
+        "latitude": 1.528769,
+        "longitude": 103.790847,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 38,
+        "camera_name": "CP049F TAMAN MOLEK",
+        "latitude": 1.5288,
+        "longitude": 103.790592,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 39,
+        "camera_name": "CP050F TAMAN MOLEK",
+        "latitude": 1.530044,
+        "longitude": 103.792083,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 40,
+        "camera_name": "CP051F TAMAN MOLEK",
+        "latitude": 1.530039,
+        "longitude": 103.792089,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 41,
+        "camera_name": "CP052F TAMAN MOLEK",
+        "latitude": 1.531364,
+        "longitude": 103.790806,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 42,
+        "camera_name": "CP053F TAMAN MOLEK",
+        "latitude": 1.532444,
+        "longitude": 103.79215,
+        "rtsp_url": "",
+        "zone_id": 2
+    },
+    {
+        "camera_id": 43,
+        "camera_name": "CP054F TAMAN MOLEK",
+        "latitude": 1.532431,
+        "longitude": 103.792158,
+        "rtsp_url": "",
+        "zone_id": 2
+    }
+]

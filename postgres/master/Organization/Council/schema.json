@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parkvision.sena/master/Organization/Council/schema.json",
+  "title": "ParkVision - Council",
+  "description": "A local authority (majlis / city council) that ParkVision serves. PV entity; field names borrowed from FIWARE Smart Data Models Organization and Common definitions (CC BY 4.0). Describes the NGSI-LD keyValues form.",
+  "type": "object",
+  "required": ["id", "type", "name", "pvCouncilId", "pvTimeZone", "pvStatus", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:ngsi-ld:Council:[A-Z0-9]+$", "description": "Unique identifier: urn:ngsi-ld:Council:<pvCouncilId>" },
+    "type": { "const": "Council", "description": "NGSI-LD entity type" },
+    "name": { "type": "string", "minLength": 1, "description": "Official name, e.g. Majlis Bandaraya Subang Jaya" },
+    "description": { "type": "string" },
+    "pvCouncilId": { "type": "string", "pattern": "^[A-Z0-9]+$", "maxLength": 64, "description": "PV extension. Business code, e.g. MBSJ. Never edited." },
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "addressLocality": { "type": "string" },
+        "district": { "type": "string" },
+        "addressRegion": { "type": "string" },
+        "addressCountry": { "type": "string" }
+      }
+    },
+    "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "pvParkingVendor": { "type": "string", "description": "PV extension. Parking / payment vendor in this council" },
+    "pvTimeZone": { "type": "string", "default": "Asia/Kuala_Lumpur", "description": "PV extension. IANA time zone" },
+    "pvOperatingHours": {
+      "type": "object",
+      "description": "PV extension. Weekly operating hours",
+      "propertyNames": { "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["opens", "closes"],
+          "additionalProperties": false,
+          "properties": {
+            "opens":  { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+            "closes": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" }
+          }
+        }
+      }
+    },
+    "pvStatus": { "enum": ["ONBOARDING", "ACTIVE", "INACTIVE"], "description": "PV extension. Lifecycle status" },
+    "pvDateOnboarded": { "type": "string", "format": "date", "description": "PV extension. Go-live date" },
+    "source": { "type": "string", "description": "Where the record came from" },
+    "dataProvider": { "type": "string", "description": "Provider of the harmonised entity (constant 'SENA ParkVision')" },
+    "dateCreated": { "type": "string", "format": "date-time" },
+    "dateModified": { "type": "string", "format": "date-time" }
+  }
+}

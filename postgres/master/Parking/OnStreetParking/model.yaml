@@ -1,0 +1,45 @@
+# ParkVision master entity - human-readable summary of schema.json
+# Field names borrowed from FIWARE Smart Data Models, CC BY 4.0. Not affiliated with or endorsed by FIWARE.
+OnStreetParking:
+  description: One street with parking bays. Child of ParkingZone; parent of ParkingGroup, ParkingSpot and street-level devices.
+  basedOn: SDM OnStreetParking (dataModel.Parking)
+  table: master.on_street_parking
+  required: [id, type, name, pvStreetId, refParkingZone, totalSpotNumber, source]
+  relationships:
+    parents:
+      refParkingZone: {target: ParkingZone, column: ref_parking_zone}
+    children:
+      - ParkingGroup.refParkingSite
+      - Device.refParkingSite
+      - ParkingSpot.refParkingSite
+  properties:
+    id: {column: id, type: 'string', note: "urn:ngsi-ld:OnStreetParking:<pvStreetId>"}
+    type: {column: null, type: 'const:OnStreetParking', note: "export only"}
+    name: {column: name, type: 'string'}
+    description: {column: description, type: 'string'}
+    pvStreetId: {column: street_id, type: 'string', note: "business code, never edited", pv: true}
+    refParkingZone: {column: ref_parking_zone, type: 'ref:ParkingZone', note: "parent zone"}
+    address.streetNr: {column: street_nr, type: 'string'}
+    address.streetAddress: {column: street_address, type: 'string', note: "road name"}
+    address.postalCode: {column: postal_code, type: 'string'}
+    address.addressLocality: {column: address_locality, type: 'string'}
+    address.district: {column: address_district, type: 'string'}
+    address.addressRegion: {column: address_region, type: 'string'}
+    address.addressCountry: {column: address_country, type: 'string'}
+    location: {column: location, type: 'geo:Point,LineString,MultiLineString,Polygon,MultiPolygon', note: "street geometry (not captured yet)"}
+    allowedVehicleType: {column: allowed_vehicle_type, type: 'array (SDM enum)', note: "first element = principal type"}
+    areBordersMarked: {column: are_borders_marked, type: 'boolean'}
+    totalSpotNumber: {column: total_spot_number, type: 'integer'}
+    fourWheelerSlots.totalSlotNumber: {column: four_wheeler_total_slot_number, type: 'integer'}
+    category: {column: category, type: 'array (SDM enum)'}
+    averageSpotLength: {column: average_spot_length, type: 'number'}
+    averageSpotWidth: {column: average_spot_width, type: 'number'}
+    pvCamsInstalled: {column: lpr_cams_installed, type: 'boolean', note: "PV extension", pv: true}
+    occupancyDetectionType: {column: occupancy_detection_type, type: 'array (SDM enum)'}
+    parkingMode: {column: parking_mode, type: 'string (SDM enum)'}
+    parkingSiteId: {column: parking_site_id, type: 'string', note: "source system street id"}
+    owner: {column: owner, type: 'array', note: "asset owner"}
+    source: {column: source, type: 'string', note: "where the record came from"}
+    dataProvider: {column: null, type: 'export', note: "constant 'SENA ParkVision', export only"}
+    dateCreated: {column: date_created, type: 'datetime', note: "set by the database"}
+    dateModified: {column: date_modified, type: 'datetime', note: "set by the database"}

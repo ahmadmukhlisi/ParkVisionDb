@@ -1,0 +1,11 @@
+{
+  "id": "urn:ngsi-ld:Camera:MBSJ-BIKE-01",
+  "type": "Camera",
+  "refDevice": "urn:ngsi-ld:Device:MBSJ-BIKE-01",
+  "cameraUsage": "MOBILE_LPR",
+  "cameraType": "BULLET",
+  "source": "HCP server",
+  "dateCreated": "2026-11-27T08:00:00Z",
+  "dateModified": "2026-11-27T08:00:00Z",
+  "dataProvider": "SENA ParkVision"
+}

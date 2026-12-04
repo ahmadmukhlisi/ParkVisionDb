@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parkvision.sena/master/Parking/ParkingSpot/schema.json",
+  "title": "ParkVision - ParkingSpot",
+  "description": "One parking bay (e.g. Penang). Child of OnStreetParking; watched by a Device. Based on SDM ParkingSpot (dataModel.Parking); field names from FIWARE Smart Data Models (CC BY 4.0). Describes the NGSI-LD keyValues form.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "pvParkingSpotId",
+    "refParkingSite",
+    "category",
+    "location",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:ParkingSpot:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "urn:ngsi-ld:ParkingSpot:<pvParkingSpotId>"
+    },
+    "type": {
+      "const": "ParkingSpot",
+      "description": "export only"
+    },
+    "name": {
+      "type": "string",
+      "description": "bay label"
+    },
+    "description": {
+      "type": "string"
+    },
+    "pvParkingSpotId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "maxLength": 64,
+      "description": "business code, never edited"
+    },
+    "refParkingSite": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:OnStreetParking:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "Relationship to OnStreetParking"
+    },
+    "refDevice": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:Device:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "Relationship to Device"
+    },
+    "category": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "onStreet",
+          "offStreet"
+        ]
+      },
+      "description": "['onStreet']"
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Point",
+            "Polygon"
+          ]
+        },
+        "coordinates": {
+          "type": "array"
+        }
+      },
+      "description": "bay on the map (not camera pixels)"
+    },
+    "length": {
+      "type": "number"
+    },
+    "width": {
+      "type": "number"
+    },
+    "color": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string",
+      "description": "photo URL"
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "asset owner"
+    },
+    "source": {
+      "type": "string",
+      "description": "where the record came from"
+    },
+    "dataProvider": {
+      "type": "string",
+      "description": "constant 'SENA ParkVision', export only"
+    },
+    "dateCreated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "set by the database"
+    },
+    "dateModified": {
+      "type": "string",
+      "format": "date-time",
+      "description": "set by the database"
+    }
+  }
+}

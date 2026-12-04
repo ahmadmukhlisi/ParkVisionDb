@@ -1,0 +1,32 @@
+# ParkVision master entity - human-readable summary of schema.json
+# Field names borrowed from FIWARE Smart Data Models, CC BY 4.0. Not affiliated with or endorsed by FIWARE.
+ParkingSpot:
+  description: One parking bay (e.g. Penang). Child of OnStreetParking; watched by a Device.
+  basedOn: SDM ParkingSpot (dataModel.Parking)
+  table: master.parking_spot
+  required: [id, type, name, pvParkingSpotId, refParkingSite, category, location, source]
+  relationships:
+    parents:
+      refParkingSite: {target: OnStreetParking, column: ref_parking_site}
+      refDevice: {target: Device, column: ref_device}
+    children: []
+  properties:
+    id: {column: id, type: 'string', note: "urn:ngsi-ld:ParkingSpot:<pvParkingSpotId>"}
+    type: {column: null, type: 'const:ParkingSpot', note: "export only"}
+    name: {column: name, type: 'string', note: "bay label"}
+    description: {column: description, type: 'string'}
+    pvParkingSpotId: {column: spot_id, type: 'string', note: "business code, never edited", pv: true}
+    refParkingSite: {column: ref_parking_site, type: 'ref:OnStreetParking', note: "parent street (SDM required)"}
+    refDevice: {column: ref_device, type: 'ref:Device', note: "device watching the bay"}
+    category: {column: category, type: 'array (SDM enum)', note: "['onStreet']"}
+    location: {column: location, type: 'geo:Point,Polygon', note: "bay on the map (not camera pixels)"}
+    length: {column: length, type: 'number'}
+    width: {column: width, type: 'number'}
+    color: {column: color, type: 'string'}
+    image: {column: image, type: 'string', note: "photo URL"}
+    annotations: {column: annotations, type: 'array'}
+    owner: {column: owner, type: 'array', note: "asset owner"}
+    source: {column: source, type: 'string', note: "where the record came from"}
+    dataProvider: {column: null, type: 'export', note: "constant 'SENA ParkVision', export only"}
+    dateCreated: {column: date_created, type: 'datetime', note: "set by the database"}
+    dateModified: {column: date_modified, type: 'datetime', note: "set by the database"}

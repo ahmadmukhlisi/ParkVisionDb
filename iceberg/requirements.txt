@@ -1,0 +1,2 @@
+pyiceberg[s3fs,hive,pyarrow]==0.11.0
+duckdb==1.4.4

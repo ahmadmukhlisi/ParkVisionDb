@@ -1,0 +1,27 @@
+{
+  "id": "urn:ngsi-ld:Device:MBSJ-C002F",
+  "type": "Device",
+  "name": "C002F JLN PUTERI 5",
+  "pvDeviceId": "MBSJ-C002F",
+  "pvDeviceKind": "CAMERA",
+  "controlledProperty": [
+    "trafficFlow"
+  ],
+  "deviceCategory": [
+    "sensor"
+  ],
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      101.601,
+      3.021
+    ]
+  },
+  "direction": "Entry",
+  "refParkingZone": "urn:ngsi-ld:ParkingZone:MBSJ-BPP-JLN-PUTERI-5",
+  "pvStatus": "ACTIVE",
+  "source": "HCP server",
+  "dateCreated": "2026-11-27T08:00:00Z",
+  "dateModified": "2026-11-27T08:00:00Z",
+  "dataProvider": "SENA ParkVision"
+}

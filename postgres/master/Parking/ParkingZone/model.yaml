@@ -1,0 +1,36 @@
+# ParkVision master entity - human-readable summary of schema.json
+# Field names borrowed from FIWARE Smart Data Models, CC BY 4.0. Not affiliated with or endorsed by FIWARE.
+ParkingZone:
+  description: A parking zone of a council (an area of streets enforced together). Parent of OnStreetParking.
+  basedOn: PV entity - attributes borrowed from SDM OnStreetParking (dataModel.Parking)
+  table: master.parking_zone
+  required: [id, type, name, pvZoneId, refCouncil, location, source]
+  relationships:
+    parents:
+      refCouncil: {target: Council, column: ref_council}
+    children:
+      - OnStreetParking.refParkingZone
+      - Device.refParkingZone
+  properties:
+    id: {column: id, type: 'string', note: "urn:ngsi-ld:ParkingZone:<pvZoneId>"}
+    type: {column: null, type: 'const:ParkingZone', note: "export only"}
+    name: {column: name, type: 'string'}
+    description: {column: description, type: 'string'}
+    pvZoneId: {column: zone_id, type: 'string', note: "business code, never edited", pv: true}
+    refCouncil: {column: ref_council, type: 'ref:Council', note: "parent council"}
+    address.addressLocality: {column: address_locality, type: 'string'}
+    address.district: {column: address_district, type: 'string'}
+    address.addressRegion: {column: address_region, type: 'string'}
+    address.addressCountry: {column: address_country, type: 'string'}
+    location: {column: location, type: 'geo:Polygon,MultiPolygon', note: "zone boundary"}
+    allowedVehicleType: {column: allowed_vehicle_type, type: 'array (SDM enum)'}
+    totalSpotNumber: {column: total_spot_number, type: 'integer', note: "DQ: = sum of its streets"}
+    acceptedPaymentMethod: {column: accepted_payment_method, type: 'array', note: "values to be agreed"}
+    occupancyDetectionType: {column: occupancy_detection_type, type: 'array (SDM enum)'}
+    chargeType: {column: charge_type, type: 'array (SDM enum)'}
+    category: {column: category, type: 'array (SDM enum)'}
+    owner: {column: owner, type: 'array', note: "asset owner"}
+    source: {column: source, type: 'string', note: "where the record came from"}
+    dataProvider: {column: null, type: 'export', note: "constant 'SENA ParkVision', export only"}
+    dateCreated: {column: date_created, type: 'datetime', note: "set by the database"}
+    dateModified: {column: date_modified, type: 'datetime', note: "set by the database"}

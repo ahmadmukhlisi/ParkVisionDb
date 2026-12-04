@@ -1,0 +1,7 @@
+# DEV ONLY sample rows, loaded after seed data. Never use in production.
+Parking/ParkingZone/data/sample.sql
+Parking/OnStreetParking/data/sample.sql
+Parking/ParkingGroup/data/sample.sql
+Device/Device/data/sample.sql
+Device/Camera/data/sample.sql
+Parking/ParkingSpot/data/sample.sql

@@ -1,0 +1,33 @@
+# ParkVision master entity - human-readable summary of schema.json
+# Field names borrowed from FIWARE Smart Data Models (Organization, Common), CC BY 4.0.
+# Not affiliated with or endorsed by FIWARE / Smart Data Models.
+Council:
+  description: A local authority (majlis / city council) that ParkVision serves. Top of the hierarchy council > zone > street > group > bay.
+  basedOn: dataModel.Organization / Organization
+  table: master.council
+  required: [id, type, name, pvCouncilId, pvTimeZone, pvStatus, source]
+  relationships:
+    parents: []
+    children:
+      - ParkingZone.refCouncil
+      - Device.refCouncil
+  properties:
+    id:               {column: id,               type: string (URI), note: "urn:ngsi-ld:Council:<pvCouncilId>, generated"}
+    type:             {column: null,             type: string,       note: "constant Council, export only"}
+    name:             {column: name,             type: string}
+    description:      {column: description,      type: string}
+    pvCouncilId:      {column: council_id,       type: string,       note: "business code, never edited", pv: true}
+    address.addressLocality: {column: address_locality, type: string}
+    address.district:        {column: address_district, type: string}
+    address.addressRegion:   {column: address_region,   type: string}
+    address.addressCountry:  {column: address_country,  type: string}
+    url:              {column: url,              type: string (URI)}
+    pvParkingVendor:  {column: parking_vendor,   type: string, pv: true}
+    pvTimeZone:       {column: time_zone,        type: string, default: Asia/Kuala_Lumpur, pv: true}
+    pvOperatingHours: {column: operating_hours,  type: object, pv: true, note: '{"mon":[{"opens":"08:00","closes":"18:00"}]}'}
+    pvStatus:         {column: status,           type: string, enum: [ONBOARDING, ACTIVE, INACTIVE], pv: true}
+    pvDateOnboarded:  {column: date_onboarded,   type: string (date), pv: true}
+    source:           {column: source,           type: string}
+    dataProvider:     {column: null,             type: string, note: "constant SENA ParkVision, export only"}
+    dateCreated:      {column: date_created,     type: string (date-time), note: set by database}
+    dateModified:     {column: date_modified,    type: string (date-time), note: set by database}

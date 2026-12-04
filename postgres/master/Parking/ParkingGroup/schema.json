@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parkvision.sena/master/Parking/ParkingGroup/schema.json",
+  "title": "ParkVision - ParkingGroup",
+  "description": "Bays on one street that share the same rule (Normal, 2 Jam, OKU, Motorcycle). Child of OnStreetParking. Based on SDM ParkingGroup (dataModel.Parking); field names from FIWARE Smart Data Models (CC BY 4.0). Describes the NGSI-LD keyValues form.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "pvGroupId",
+    "refParkingSite",
+    "allowedVehicleType",
+    "totalSpotNumber",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:ParkingGroup:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "urn:ngsi-ld:ParkingGroup:<pvGroupId>"
+    },
+    "type": {
+      "const": "ParkingGroup",
+      "description": "export only"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "pvGroupId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "maxLength": 64,
+      "description": "business code, never edited"
+    },
+    "refParkingSite": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:OnStreetParking:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "Relationship to OnStreetParking"
+    },
+    "allowedVehicleType": {
+      "enum": [
+        "bicycle",
+        "bus",
+        "car",
+        "caravan",
+        "motorcycle",
+        "motorscooter",
+        "truck"
+      ],
+      "description": "one vehicle type per group"
+    },
+    "areBordersMarked": {
+      "type": "boolean"
+    },
+    "totalSpotNumber": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "category": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "adjacentSpaces",
+          "blueZone",
+          "completeFloor",
+          "free",
+          "feeCharged",
+          "greenZone",
+          "loadUnloadZone",
+          "nonAdjacentSpaces",
+          "offStreet",
+          "onlyDisabled",
+          "onlyElectricalCharging",
+          "onlyResidents",
+          "onlyWithPermit",
+          "onStreet",
+          "particularConditionsSpaces",
+          "shortTermMediumTermLongTerm",
+          "statisticsOnly",
+          "vehicleTypeSpaces"
+        ]
+      }
+    },
+    "averageSpotLength": {
+      "type": "number"
+    },
+    "averageSpotWidth": {
+      "type": "number"
+    },
+    "maximumAllowedHeight": {
+      "type": "number"
+    },
+    "maximumAllowedWidth": {
+      "type": "number"
+    },
+    "maximumParkingDuration": {
+      "type": "string",
+      "description": "ISO 8601 duration, e.g. PT2H"
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Point",
+            "LineString",
+            "MultiLineString",
+            "Polygon",
+            "MultiPolygon"
+          ]
+        },
+        "coordinates": {
+          "type": "array"
+        }
+      }
+    },
+    "occupancyDetectionType": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "balancing",
+          "manual",
+          "modelBased",
+          "none",
+          "singleSpaceDetection"
+        ]
+      }
+    },
+    "chargeType": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "additionalIntervalPrice",
+          "annualPayment",
+          "firstIntervalPrice",
+          "flat",
+          "free",
+          "minimum",
+          "maximum",
+          "monthlyPayment",
+          "seasonTicket",
+          "temporaryFee",
+          "temporaryPrice",
+          "unknown",
+          "other"
+        ]
+      }
+    },
+    "parkingMode": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "echelonParking",
+          "parallelParking",
+          "perpendicularParking"
+        ]
+      }
+    },
+    "owner": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "asset owner"
+    },
+    "source": {
+      "type": "string",
+      "description": "where the record came from"
+    },
+    "dataProvider": {
+      "type": "string",
+      "description": "constant 'SENA ParkVision', export only"
+    },
+    "dateCreated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "set by the database"
+    },
+    "dateModified": {
+      "type": "string",
+      "format": "date-time",
+      "description": "set by the database"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "urn:ngsi-ld:ParkingSpot:MPKU-JLN-KENANGA-29-11-B001",
+  "type": "ParkingSpot",
+  "name": "BAY-001",
+  "pvParkingSpotId": "MPKU-JLN-KENANGA-29-11-B001",
+  "refParkingSite": "urn:ngsi-ld:OnStreetParking:MPKU-JLN-KENANGA-29-11",
+  "refDevice": "urn:ngsi-ld:Device:MPKU-CAM-001",
+  "category": [
+    "onStreet"
+  ],
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      103.603,
+      1.6525
+    ]
+  },
+  "source": "camera config",
+  "dateCreated": "2026-11-27T08:00:00Z",
+  "dateModified": "2026-11-27T08:00:00Z",
+  "dataProvider": "SENA ParkVision"
+}

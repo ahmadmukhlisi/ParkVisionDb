@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parkvision.sena/master/Device/Device/schema.json",
+  "title": "ParkVision - Device",
+  "description": "A physical device (supertype). Linked to exactly one of zone, street or council. Each device has one subtype row (Camera). Based on SDM Device (dataModel.Device); field names from FIWARE Smart Data Models (CC BY 4.0). Describes the NGSI-LD keyValues form. Exactly one of refParkingZone, refParkingSite, refCouncil.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "pvDeviceId",
+    "pvDeviceKind",
+    "controlledProperty",
+    "pvStatus",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:Device:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "urn:ngsi-ld:Device:<pvDeviceId>"
+    },
+    "type": {
+      "const": "Device",
+      "description": "export only"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "pvDeviceId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "maxLength": 64,
+      "description": "business code, never edited"
+    },
+    "pvDeviceKind": {
+      "enum": [
+        "CAMERA"
+      ],
+      "description": "which subtype table holds the details"
+    },
+    "controlledProperty": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "airPollution",
+          "atmosphericPressure",
+          "averageVelocity",
+          "batteryLife",
+          "batterySupply",
+          "cdom",
+          "conductance",
+          "conductivity",
+          "depth",
+          "eatingActivity",
+          "electricityConsumption",
+          "energy",
+          "fillingLevel",
+          "freeChlorine",
+          "gasConsumption",
+          "gateOpening",
+          "heading",
+          "humidity",
+          "light",
+          "location",
+          "milking",
+          "motion",
+          "movementActivity",
+          "noiseLevel",
+          "occupancy",
+          "orp",
+          "pH",
+          "power",
+          "precipitation",
+          "pressure",
+          "refractiveIndex",
+          "salinity",
+          "smoke",
+          "soilMoisture",
+          "solarRadiation",
+          "speed",
+          "tds",
+          "temperature",
+          "trafficFlow",
+          "tss",
+          "turbidity",
+          "uvLampIntensity",
+          "uvOrganicLoad",
+          "waterConsumption",
+          "waterFlow",
+          "waterLevel",
+          "waterPollution",
+          "weatherConditions",
+          "weight",
+          "windDirection",
+          "windSpeed"
+        ]
+      },
+      "description": "SDM required: trafficFlow (LPR) | occupancy (bay, bike)"
+    },
+    "deviceCategory": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "actuator",
+          "beacon",
+          "endgun",
+          "HVAC",
+          "implement",
+          "irrSection",
+          "irrSystem",
+          "meter",
+          "multimedia",
+          "network",
+          "sensor"
+        ]
+      }
+    },
+    "serialNumber": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Point"
+          ]
+        },
+        "coordinates": {
+          "type": "array"
+        }
+      },
+      "description": "mounting point; empty for bike cameras"
+    },
+    "direction": {
+      "enum": [
+        "Inlet",
+        "Outlet",
+        "Entry",
+        "Exit"
+      ],
+      "description": "Entry / Exit for LPR"
+    },
+    "pvMountingHeight": {
+      "type": "number",
+      "description": "metres"
+    },
+    "refParkingZone": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:ParkingZone:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "Relationship to ParkingZone"
+    },
+    "refParkingSite": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:OnStreetParking:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "Relationship to OnStreetParking"
+    },
+    "refCouncil": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:Council:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "Relationship to Council"
+    },
+    "refDeviceModel": {
+      "type": "string",
+      "description": "future DeviceModel"
+    },
+    "dateFirstUsed": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dateLastCalibration": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pvStatus": {
+      "enum": [
+        "ACTIVE",
+        "RETIRED"
+      ]
+    },
+    "pvDateRetired": {
+      "type": "string",
+      "format": "date-time",
+      "description": "required when RETIRED"
+    },
+    "owner": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "asset owner"
+    },
+    "source": {
+      "type": "string",
+      "description": "where the record came from"
+    },
+    "dataProvider": {
+      "type": "string",
+      "description": "constant 'SENA ParkVision', export only"
+    },
+    "dateCreated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "set by the database"
+    },
+    "dateModified": {
+      "type": "string",
+      "format": "date-time",
+      "description": "set by the database"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "refParkingZone"
+      ]
+    },
+    {
+      "required": [
+        "refParkingSite"
+      ]
+    },
+    {
+      "required": [
+        "refCouncil"
+      ]
+    }
+  ]
+}

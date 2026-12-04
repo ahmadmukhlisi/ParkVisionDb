@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parkvision.sena/master/Parking/OnStreetParking/schema.json",
+  "title": "ParkVision - OnStreetParking",
+  "description": "One street with parking bays. Child of ParkingZone; parent of ParkingGroup, ParkingSpot and street-level devices. Based on SDM OnStreetParking (dataModel.Parking); field names from FIWARE Smart Data Models (CC BY 4.0). Describes the NGSI-LD keyValues form.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "pvStreetId",
+    "refParkingZone",
+    "totalSpotNumber",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:OnStreetParking:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "urn:ngsi-ld:OnStreetParking:<pvStreetId>"
+    },
+    "type": {
+      "const": "OnStreetParking",
+      "description": "export only"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "pvStreetId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "maxLength": 64,
+      "description": "business code, never edited"
+    },
+    "refParkingZone": {
+      "type": "string",
+      "pattern": "^urn:ngsi-ld:ParkingZone:[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "description": "Relationship to ParkingZone"
+    },
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "streetNr": {
+          "type": "string"
+        },
+        "streetAddress": {
+          "type": "string",
+          "description": "road name"
+        },
+        "postalCode": {
+          "type": "string"
+        },
+        "addressLocality": {
+          "type": "string"
+        },
+        "district": {
+          "type": "string"
+        },
+        "addressRegion": {
+          "type": "string"
+        },
+        "addressCountry": {
+          "type": "string"
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Point",
+            "LineString",
+            "MultiLineString",
+            "Polygon",
+            "MultiPolygon"
+          ]
+        },
+        "coordinates": {
+          "type": "array"
+        }
+      },
+      "description": "street geometry (not captured yet)"
+    },
+    "allowedVehicleType": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "agriculturalVehicle",
+          "anyVehicle",
+          "articulatedVehicle",
+          "bicycle",
+          "bus",
+          "car",
+          "caravan",
+          "carOrLightVehicle",
+          "carWithCaravan",
+          "carWithTrailer",
+          "constructionOrMaintenanceVehicle",
+          "fourWheelDrive",
+          "highSidedVehicle",
+          "lorry",
+          "moped",
+          "motorcycle",
+          "motorcycleWithSideCar",
+          "motorscooter",
+          "tanker",
+          "threeWheeledVehicle",
+          "trailer",
+          "tram",
+          "twoWheeledVehicle",
+          "van",
+          "vehicleWithCatalyticConverter",
+          "vehicleWithoutCatalyticConverter",
+          "vehicleWithCaravan",
+          "vehicleWithTrailer",
+          "withEvenNumberedRegistrationPlates",
+          "withOddNumberedRegistrationPlates",
+          "other"
+        ]
+      },
+      "description": "first element = principal type"
+    },
+    "areBordersMarked": {
+      "type": "boolean"
+    },
+    "totalSpotNumber": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fourWheelerSlots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "totalSlotNumber": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "category": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "barrierAccess",
+          "blueZone",
+          "feeCharged",
+          "forDisabled",
+          "forElectricalCharging",
+          "forLoadUnload",
+          "forResidents",
+          "free",
+          "greenZone",
+          "mediumTerm",
+          "onlyWithPermit",
+          "public",
+          "shortTerm",
+          "taxiStop",
+          "underground"
+        ]
+      }
+    },
+    "averageSpotLength": {
+      "type": "number"
+    },
+    "averageSpotWidth": {
+      "type": "number"
+    },
+    "pvCamsInstalled": {
+      "type": "boolean",
+      "description": "PV extension"
+    },
+    "occupancyDetectionType": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "balancing",
+          "manual",
+          "modelBased",
+          "none",
+          "singleSpaceDetection"
+        ]
+      }
+    },
+    "parkingMode": {
+      "enum": [
+        "echelonParking",
+        "parallelParking",
+        "perpendicularParking"
+      ]
+    },
+    "parkingSiteId": {
+      "type": "string",
+      "description": "source system street id"
+    },
+    "owner": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "asset owner"
+    },
+    "source": {
+      "type": "string",
+      "description": "where the record came from"
+    },
+    "dataProvider": {
+      "type": "string",
+      "description": "constant 'SENA ParkVision', export only"
+    },
+    "dateCreated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "set by the database"
+    },
+    "dateModified": {
+      "type": "string",
+      "format": "date-time",
+      "description": "set by the database"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# ParkVision master entity - human-readable summary of schema.json
+# Field names borrowed from FIWARE Smart Data Models, CC BY 4.0. Not affiliated with or endorsed by FIWARE.
+Camera:
+  description: Camera details of a Device of kind CAMERA (subtype, one-to-one). Name, location and links live on the Device.
+  basedOn: SDM Camera (dataModel.Device)
+  table: master.camera
+  required: [id, type, refDevice, cameraUsage, source]
+  relationships:
+    parents:
+      refDevice: {target: Device, column: ref_device}
+    children: []
+  properties:
+    id: {column: id, type: 'string', note: "urn:ngsi-ld:Camera:<pvDeviceId>"}
+    type: {column: null, type: 'const:Camera', note: "export only"}
+    refDevice: {column: ref_device, type: 'ref:Device', note: "one-to-one with Device"}
+    cameraUsage: {column: camera_usage, type: 'enum:ANPR/LPR,BAY_OCCUPANCY,MOBILE_LPR,SURVEILLANCE,RLVD,TRAFFIC'}
+    cameraType: {column: camera_type, type: 'enum:FIXED,PTZ,DOME,DAY/NIGHT,C-MOUNT,BULLET'}
+    cameraOrientation: {column: camera_orientation, type: 'object', note: "comments, annotatedMap"}
+    annotations: {column: annotations, type: 'array'}
+    source: {column: source, type: 'string'}
+    dataProvider: {column: null, type: 'export', note: "constant 'SENA ParkVision', export only"}
+    dateCreated: {column: date_created, type: 'datetime'}
+    dateModified: {column: date_modified, type: 'datetime'}

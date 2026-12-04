@@ -1,0 +1,42 @@
+# ParkVision master entity - human-readable summary of schema.json
+# Field names borrowed from FIWARE Smart Data Models, CC BY 4.0. Not affiliated with or endorsed by FIWARE.
+Device:
+  description: A physical device (supertype). Linked to exactly one of zone, street or council. Each device has one subtype row (Camera).
+  basedOn: SDM Device (dataModel.Device)
+  table: master.device
+  required: [id, type, name, pvDeviceId, pvDeviceKind, controlledProperty, pvStatus, source]
+  relationships:
+    parents:
+      refParkingZone: {target: ParkingZone, column: ref_parking_zone}
+      refParkingSite: {target: OnStreetParking, column: ref_parking_site}
+      refCouncil: {target: Council, column: ref_council}
+    children:
+      - Camera.refDevice
+      - ParkingSpot.refDevice
+  properties:
+    id: {column: id, type: 'string', note: "urn:ngsi-ld:Device:<pvDeviceId>"}
+    type: {column: null, type: 'const:Device', note: "export only"}
+    name: {column: name, type: 'string'}
+    description: {column: description, type: 'string'}
+    pvDeviceId: {column: device_id, type: 'string', note: "business code, never edited", pv: true}
+    pvDeviceKind: {column: device_kind, type: 'enum:CAMERA', note: "which subtype table holds the details", pv: true}
+    controlledProperty: {column: controlled_property, type: 'array (SDM enum)', note: "SDM required: trafficFlow (LPR) | occupancy (bay, bike)"}
+    deviceCategory: {column: device_category, type: 'array (SDM enum)'}
+    serialNumber: {column: serial_number, type: 'string'}
+    provider: {column: provider, type: 'string'}
+    location: {column: location, type: 'geo:Point', note: "mounting point; empty for bike cameras"}
+    direction: {column: direction, type: 'enum:Inlet,Outlet,Entry,Exit', note: "Entry / Exit for LPR"}
+    pvMountingHeight: {column: mounting_height, type: 'number', note: "metres", pv: true}
+    refParkingZone: {column: ref_parking_zone, type: 'ref:ParkingZone', note: "exactly one of zone / street / council"}
+    refParkingSite: {column: ref_parking_site, type: 'ref:OnStreetParking', note: "exactly one of zone / street / council"}
+    refCouncil: {column: ref_council, type: 'ref:Council', note: "exactly one of zone / street / council"}
+    refDeviceModel: {column: ref_device_model, type: 'string', note: "future DeviceModel"}
+    dateFirstUsed: {column: date_first_used, type: 'datetime'}
+    dateLastCalibration: {column: date_last_calibration, type: 'datetime'}
+    pvStatus: {column: status, type: 'enum:ACTIVE,RETIRED', pv: true}
+    pvDateRetired: {column: date_retired, type: 'datetime', note: "required when RETIRED", pv: true}
+    owner: {column: owner, type: 'array', note: "asset owner"}
+    source: {column: source, type: 'string', note: "where the record came from"}
+    dataProvider: {column: null, type: 'export', note: "constant 'SENA ParkVision', export only"}
+    dateCreated: {column: date_created, type: 'datetime', note: "set by the database"}
+    dateModified: {column: date_modified, type: 'datetime', note: "set by the database"}

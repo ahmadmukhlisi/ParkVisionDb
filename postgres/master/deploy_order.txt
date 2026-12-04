@@ -1,0 +1,11 @@
+# Run order for the master schema. One path per line, relative to this folder.
+# Parents before children: a table can only point to a table created above it.
+_common/00_schema_and_types.sql
+Organization/Council/schema.sql
+Parking/ParkingZone/schema.sql
+Parking/OnStreetParking/schema.sql
+Parking/ParkingGroup/schema.sql
+Device/Device/schema.sql
+Device/Camera/schema.sql
+Parking/ParkingSpot/schema.sql
+_common/99_views.sql

@@ -1,0 +1,35 @@
+{
+  "id": "urn:ngsi-ld:OnStreetParking:MBSJ-BPP-JLN-PUTERI-5-3",
+  "type": "OnStreetParking",
+  "name": "JALAN PUTERI 5/3",
+  "pvStreetId": "MBSJ-BPP-JLN-PUTERI-5-3",
+  "refParkingZone": "urn:ngsi-ld:ParkingZone:MBSJ-BPP-JLN-PUTERI-5",
+  "address": {
+    "streetAddress": "JALAN PUTERI 5/3"
+  },
+  "location": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        101.602,
+        3.022
+      ],
+      [
+        101.606,
+        3.024
+      ]
+    ]
+  },
+  "totalSpotNumber": 40,
+  "category": [
+    "feeCharged"
+  ],
+  "pvCamsInstalled": true,
+  "occupancyDetectionType": [
+    "modelBased"
+  ],
+  "source": "zone master file",
+  "dateCreated": "2026-11-27T08:00:00Z",
+  "dateModified": "2026-11-27T08:00:00Z",
+  "dataProvider": "SENA ParkVision"
+}
